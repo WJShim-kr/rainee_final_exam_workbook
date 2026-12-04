@@ -2793,104 +2793,6 @@ window.WORKBOOK_DATA = {
       }
     },
     {
-      "id": "m38",
-      "group": "mock",
-      "order": 7,
-      "nav": "학평 38",
-      "title": "폭력 게임과 둔감화",
-      "source": "2026년 6월 고2 학평 38번",
-      "type": "문장 삽입",
-      "flow": [
-        "폭력 목격의 정상 반응: 부정감정·각성",
-        "반복 노출 → desensitization",
-        "감정 반응 감소 → 공감 감소"
-      ],
-      "oneLine": "반복적인 폭력 노출은 정상적인 정서 반응을 무디게 하고, 그 결과 공감 능력까지 낮출 수 있다.",
-      "keyExpr": "repeated exposure → desensitization → reduced empathy",
-      "quotes": [
-        {
-          "src": "38번",
-          "en": "With repeated exposure to violent events, this normal reaction might become blunted, a phenomenon known as desensitization.",
-          "ko": "폭력 사건에 반복적으로 노출되면 정상 반응이 무뎌질 수 있는데, 이를 둔감화라고 한다.",
-          "why": "핵심 개념 정의."
-        },
-        {
-          "src": "38번",
-          "en": "A significant body of work shows an association between extensive violent video gaming and reduced empathy in people.",
-          "ko": "많은 연구는 광범위한 폭력 게임과 사람들의 공감 감소 사이의 연관성을 보여준다.",
-          "why": "결과에 대한 연구 근거."
-        }
-      ],
-      "grammar": {
-        "title": "known as / leading to",
-        "body": "a phenomenon known as...에서 known은 phenomenon을 뒤에서 꾸민다. leading to...는 앞 상황의 결과를 덧붙이는 분사구문.",
-        "cue": "삽입문장의 ‘The next step’이 직전 desensitization 다음 단계라는 연결 표지."
-      },
-      "inputs": [
-        {
-          "id": "m38-i1",
-          "prompt": "Repeated exposure may cause ______, a blunted response to violence.",
-          "answer": "desensitization",
-          "hint": "둔감화"
-        },
-        {
-          "id": "m38-i2",
-          "prompt": "Diminished emotional responses can lead to reduced ______.",
-          "answer": "empathy",
-          "hint": "공감"
-        }
-      ],
-      "dissect": {
-        "sentence": "With repeated exposure to violent events, this normal reaction might become blunted.",
-        "fields": [
-          {
-            "label": "전치사",
-            "answer": "With"
-          },
-          {
-            "label": "주어",
-            "answer": "this normal reaction"
-          },
-          {
-            "label": "조동사",
-            "answer": "might"
-          },
-          {
-            "label": "보어",
-            "answer": "blunted"
-          }
-        ]
-      },
-      "rebuild": {
-        "ko": "반복적으로 폭력 사건에 노출되면 이 정상 반응은 무뎌질 수 있다.",
-        "bank": [
-          "With repeated exposure",
-          "to violent events,",
-          "this normal reaction",
-          "might become blunted."
-        ],
-        "answer": "With repeated exposure to violent events, this normal reaction might become blunted."
-      },
-      "transform": {
-        "badge": "워크북 변형",
-        "question": "삽입문의 ‘The next step in this problematic process’가 가리키는 흐름은?",
-        "options": [
-          "폭력 게임 연구 → 게임 판매 증가",
-          "정상적 부정 반응 → 반복 노출에 의한 둔감화 → 감정 반응 감소와 공감 저하",
-          "공감 증가 → 폭력 반응 증가",
-          "생리적 각성 → 게임 중단 → 공감 회복"
-        ],
-        "answer": 1,
-        "explain": "삽입문은 desensitization 다음 단계로 diminished emotional responses와 reduced empathy를 연결한다."
-      },
-      "original": {
-        "label": "원래 문제: 문장 삽입",
-        "question": "주어진 문장이 들어갈 위치는?",
-        "answer": "⑤",
-        "explain": "④ 뒤에서 desensitization을 정의한 다음 ‘The next step’이 자연스럽게 이어지고, 마지막 연구 결과가 reduced empathy를 뒷받침한다."
-      }
-    },
-    {
       "id": "tb4map",
       "group": "textbook",
       "order": 20,
@@ -6491,20 +6393,6 @@ window.WORKBOOK_DATA = {
       "kind": "input",
       "prompt": "학평 32: 반복 접촉은 식물의 성장을 ______할 수 있다. (영어)",
       "answer": "inhibit"
-    },
-    {
-      "id": "c8",
-      "group": "mock",
-      "kind": "mc",
-      "prompt": "학평 38의 핵심 과정은?",
-      "options": [
-        "노출 → 둔감화 → 공감 감소",
-        "노출 → 공감 증가 → 각성 감소",
-        "게임 → 성장 억제 → 회복",
-        "맥락 → 해석 → 상징"
-      ],
-      "answer": 0,
-      "explain": "repeated exposure가 desensitization을 거쳐 reduced empathy로 이어진다."
     }
   ]
 };
