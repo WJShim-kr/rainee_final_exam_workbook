@@ -88,6 +88,7 @@
   }
 
   function renderLessonList() {
+    if (currentGroup === "practice") return;
     if (currentGroup === "check") {
       lessonList.innerHTML = '<div class="empty">종합 체크 모드</div>';
       return;
@@ -127,7 +128,7 @@
   });
 
   document.querySelector("#resetAll").addEventListener("click", () => {
-    if (!confirm("모든 강의 답안·진행률·종합 체크 기록을 초기화할까요?")) return;
+    if (!confirm("모든 강의 답안·진행률·종합 체크·내신 실전 대비 기록을 초기화할까요?")) return;
     store = {lessons:{},check:{}};
     saveStore();
     renderLessonList();
@@ -136,6 +137,11 @@
   });
 
   function renderCurrent() {
+    if (currentGroup === "practice") {
+      if (window.WORKBOOK_PRACTICE) window.WORKBOOK_PRACTICE.mount({lessonList,lessonRoot,store,saveStore,showToast});
+      else lessonRoot.innerHTML = '<div class="empty">실전 문제 데이터를 불러오지 못했습니다. 새로고침해 주세요.</div>';
+      return;
+    }
     if (currentGroup === "check") {
       renderComprehensive();
       return;
@@ -407,6 +413,7 @@
   }
 
   function renderUnitCheck(lesson) {
+    const unitLabel = lesson.nav.match(/[345]과/)?.[0] || "해당 과";
     const p=progressInfo(lesson);
     const sc=unitCheckScore(lesson);
     lessonRoot.innerHTML=`
@@ -419,7 +426,7 @@
               <span class="pill source">${esc(lesson.type)}</span>
             </div>
             <h2>${esc(lesson.title)}</h2>
-            <div class="meta">3과 페이지별 학습을 섞어서 다시 확인합니다.</div>
+            <div class="meta">${esc(unitLabel)} 페이지별 학습을 섞어서 다시 확인합니다.</div>
           </div>
           <div class="progress-box">
             <div class="progress-label"><span>진행률</span><b id="progressText">${p.done} / ${p.total} · ${p.pct}%</b></div>
@@ -428,7 +435,7 @@
         </div>
       </section>
       <section class="score-card">
-        <div class="kicker"><span class="pill">3과 누적 복습</span></div>
+        <div class="kicker"><span class="pill">${esc(unitLabel)} 누적 복습</span></div>
         <div class="score-big" id="unitScore">${sc.correct} / ${sc.total}${sc.done<sc.total?' ('+sc.done+' / '+sc.total+' 진행 중)':''}</div>
         <div class="meta">어휘 · 어법 · 내용 · 구조를 섞었습니다. 각 문제는 답하는 즉시 저장됩니다.</div>
       </section>
