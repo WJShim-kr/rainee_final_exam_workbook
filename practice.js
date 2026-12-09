@@ -9,6 +9,8 @@
     {id:"lesson3",title:"3과 실전 변형",section:"과별 실전",items:bank.filter(q=>q.unit===3&&!q.focus)},
     {id:"lesson4",title:"4과 실전 변형",section:"과별 실전",items:bank.filter(q=>q.unit===4&&!q.focus)},
     {id:"lesson5",title:"5과 실전 변형",section:"과별 실전",items:bank.filter(q=>q.unit===5&&!q.focus)},
+    {id:"suneung",title:"수특 1~7 실전 변형",section:"외부지문 실전",items:bank.filter(q=>q.unit==="suneung")},
+    {id:"mock",title:"6월 학평 실전 변형",section:"외부지문 실전",items:bank.filter(q=>q.unit==="mock")},
     {id:"grammar",title:"어법 집중",section:"유형별 훈련",items:bank.filter(q=>q.focus==="grammar")},
     {id:"writing",title:"서술형 집중",section:"유형별 훈련",items:bank.filter(q=>q.focus==="writing")},
     {id:"exam1",title:"통합 실전 모의고사 1회",section:"실전 시험",exam:true,items:pick(exam1)},
@@ -19,6 +21,7 @@
   let ctx=null, p=null, activeId="lesson3", index=0, dynamicItems=[];
   const esc = v => String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const normal = v => String(v??"").normalize("NFKC").toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"“”]/g,"").replace(/\s+/g," ").trim();
+  const sourceLabel = q => q.sourceLabel || "교과서 "+q.unit+"과 p."+q.page;
   const getSet = () => sets.find(s=>s.id===activeId) || sets[0];
   const itemsFor = s => s.dynamic==="wrong" ? bank.filter(q=>p.latest[q.id]?.status==="wrong") : s.dynamic==="bookmark" ? bank.filter(q=>p.bookmarks[q.id]) : s.items;
   const currentItems = () => getSet().dynamic ? dynamicItems : getSet().items;
@@ -79,7 +82,7 @@
     if(!a.checked||(s.exam&&!state(s).submitted))return "";
     const status=a.status;
     const statusLabel=status==="correct"?"정답입니다":status==="pending"?"서술형 — 인정 기준으로 확인하세요":!hasDraft(a)?"미응답":"오답입니다";
-    let body='<div class="pr-explain"><div class="pr-result '+(status==="correct"?"pr-good":status==="pending"?"pr-neutral":"pr-bad")+'">'+esc(statusLabel)+'</div><p class="meta">출제 근거 · 교과서 '+q.unit+'과 p.'+esc(q.page)+' · 새로 제작한 변형문항</p>';
+    let body='<div class="pr-explain"><div class="pr-result '+(status==="correct"?"pr-good":status==="pending"?"pr-neutral":"pr-bad")+'">'+esc(statusLabel)+'</div><p class="meta">출제 근거 · '+esc(sourceLabel(q))+' · 새로 제작한 변형문항</p>';
     if(q.kind==="m"){
       const ord=order(q,s), correctIdx=q.options.findIndex(o=>o.correct), correctNumber=ord.indexOf(correctIdx)+1;
       body+='<h4>정답 · '+correctNumber+'번</h4><div class="pr-answer">'+esc(q.options[correctIdx].text)+'</div><h4>정답 근거 및 해설</h4><p>'+esc(q.options[correctIdx].why)+'</p><h4>선지별 해설</h4><div class="pr-rationales">';
@@ -101,8 +104,8 @@
     nav();
     const sc=stats(s,list), visibleScore=!s.exam||st.submitted, count=visibleScore?sc.done:sc.drafted;
     const pct=sc.total?Math.round(count/sc.total*100):0;
-    const desc=s.exam ? (st.submitted?"제출 완료 · 문제별 해설을 열어 오답을 정리하세요.":"실전 모드: 모든 답을 선택·입력한 후 마지막에 제출하세요. 제출 전에는 정답과 해설이 숨겨집니다. 두 회차는 문제은행을 중복 없이 재배치했습니다.") : s.dynamic ? "저장된 문제를 다시 풀 수 있습니다. 복습 기록은 자동 저장됩니다." : "교과서 원문을 바탕으로 만든 내신 변형문제입니다. 문제를 풀고 확인하면 상세 해설이 열립니다.";
-    let html='<section class="lesson-head pr-head"><div class="kicker"><span class="pill">내신 실전 대비</span><span class="pill source">교과서 3·4·5과</span></div><h2>'+esc(s.title)+'</h2><p class="meta">'+esc(desc)+'</p><div class="pr-summary"><div><b>'+count+' / '+sc.total+'</b><span>'+(visibleScore?"채점 진행":"답안 작성")+'</span></div>'+(visibleScore?'<div><b>'+sc.correct+' / '+sc.total+'</b><span>정답'+(sc.pending?" · 자가채점 "+sc.pending+"개":"")+'</span></div>':'')+'<div><b>'+pct+'%</b><span>진행률</span></div></div><div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div><div class="pr-actions pr-head-actions"><button type="button" class="filter-btn" data-pr-reset>이 세트 다시 시작</button>'+(s.exam&&!st.submitted&&list.length?'<button type="button" class="primary-btn" data-pr-submit>모의고사 제출</button>':'')+'</div></section>';
+    const desc=s.exam ? (st.submitted?"제출 완료 · 문제별 해설을 열어 오답을 정리하세요.":"실전 모드: 모든 답을 선택·입력한 후 마지막에 제출하세요. 제출 전에는 정답과 해설이 숨겨집니다. 두 회차는 문제은행을 중복 없이 재배치했습니다.") : s.dynamic ? "저장된 문제를 다시 풀 수 있습니다. 복습 기록은 자동 저장됩니다." : "시험범위 원문을 바탕으로 만든 내신 변형문제입니다. 문제를 풀고 확인하면 상세 해설이 열립니다.";
+    let html='<section class="lesson-head pr-head"><div class="kicker"><span class="pill">내신 실전 대비</span><span class="pill source">'+esc(s.id==="suneung"?"수특 1~7":s.id==="mock"?"6월 학평 29·30·31·32·35":s.exam||s.id==="grammar"||s.id==="writing"||s.id.startsWith("lesson")?"교과서 3·4·5과":"전체 시험범위")+'</span></div><h2>'+esc(s.title)+'</h2><p class="meta">'+esc(desc)+'</p><div class="pr-summary"><div><b>'+count+' / '+sc.total+'</b><span>'+(visibleScore?"채점 진행":"답안 작성")+'</span></div>'+(visibleScore?'<div><b>'+sc.correct+' / '+sc.total+'</b><span>정답'+(sc.pending?" · 자가채점 "+sc.pending+"개":"")+'</span></div>':'')+'<div><b>'+pct+'%</b><span>진행률</span></div></div><div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div><div class="pr-actions pr-head-actions"><button type="button" class="filter-btn" data-pr-reset>이 세트 다시 시작</button>'+(s.exam&&!st.submitted&&list.length?'<button type="button" class="primary-btn" data-pr-submit>모의고사 제출</button>':'')+'</div></section>';
     if(!list.length){
       html+='<section class="stage"><div class="empty">'+(s.id==="wrong"?"아직 저장된 오답이 없습니다. 문제를 풀고 채점하면 여기에 모입니다.":"아직 북마크한 문제가 없습니다. 각 문항의 북마크 버튼으로 저장하세요.")+'</div></section>';
     }else{
@@ -111,8 +114,8 @@
         return '<button type="button" class="pr-num'+v+(i===index?" pr-active":"")+'" data-pr-index="'+i+'" aria-label="'+(i+1)+'번 문제">'+(i+1)+'</button>';
       }).join("")+'</div></section>';
       const q=list[index], a=attempt(s,q), locked=s.exam?st.submitted:a.checked, bookmarked=!!p.bookmarks[q.id];
-      html+='<section class="stage pr-question"><div class="kicker"><span class="pill">'+(index+1)+' / '+list.length+'</span><span class="pill source">'+q.unit+'과 · '+esc(q.type)+'</span><span class="pill source">난이도 '+esc(q.level)+'</span><span class="generated">변형문항</span><button class="filter-btn pr-bookmark" type="button" data-pr-bookmark aria-pressed="'+bookmarked+'">'+(bookmarked?"★ 북마크됨":"☆ 북마크")+'</button></div><p class="pr-prompt">'+esc(q.prompt)+'</p>';
-      if(!s.exam||st.submitted)html+='<div class="meta pr-source">출제 범위 · p.'+esc(q.page)+'</div>';
+      html+='<section class="stage pr-question"><div class="kicker"><span class="pill">'+(index+1)+' / '+list.length+'</span><span class="pill source">'+esc(q.sourceLabel || q.unit+'과')+' · '+esc(q.type)+'</span><span class="pill source">난이도 '+esc(q.level)+'</span><span class="generated">변형문항</span><button class="filter-btn pr-bookmark" type="button" data-pr-bookmark aria-pressed="'+bookmarked+'">'+(bookmarked?"★ 북마크됨":"☆ 북마크")+'</button></div><p class="pr-prompt">'+esc(q.prompt)+'</p>';
+      if(!s.exam||st.submitted)html+='<div class="meta pr-source">출제 범위 · '+esc(sourceLabel(q))+'</div>';
       if(q.kind==="m"){
         html+='<div class="options pr-options">'+order(q,s).map((k,i)=>{
           let cls="option";
@@ -130,7 +133,7 @@
       html+='<div class="pr-pagination"><button type="button" class="filter-btn" data-pr-prev '+(index===0?"disabled":"")+'>← 이전</button><span class="meta">'+(index+1)+' / '+list.length+'</span><button type="button" class="primary-btn" data-pr-next '+(index===list.length-1?"disabled":"")+'>다음 →</button></div></section>';
       if(s.exam&&!st.submitted)html+='<section class="stage"><button type="button" class="primary-btn" data-pr-submit>전체 답안 제출 · 채점하기</button></section>';
     }
-    html+='<section class="stage"><h3>유형별 정답률</h3><p class="meta">최근 채점 결과 기준 · 서술형 인정 여부는 직접 수정 가능</p>'+typeStats()+'</section><section class="stage"><h3>이용 안내</h3><p class="meta">과별 90문항 + 유형별 30문항 = 새 문제 120개. 통합 모의고사 2회(각 25문항)는 문제은행에서 재구성한 복습용 세트이며, 두 모의고사끼리는 문항이 겹치지 않습니다. 총 170개 학습 슬롯. 기존 워크북 기록과 실전 학습 기록은 함께 이 브라우저에 저장됩니다.</p></section>';
+    html+='<section class="stage"><h3>유형별 정답률</h3><p class="meta">최근 채점 결과 기준 · 서술형 인정 여부는 직접 수정 가능</p>'+typeStats()+'</section><section class="stage"><h3>이용 안내</h3><p class="meta">교과서 120문항 + 수특 35문항 + 학평 25문항 = 총 180개 신규 문제. 교과서 통합 모의고사 2회(각 25문항)는 기존 문제은행에서 재구성한 복습용 세트이며, 두 모의고사끼리는 문항이 겹치지 않습니다. 총 230개 학습 슬롯. 기존 워크북 기록과 실전 학습 기록은 함께 이 브라우저에 저장됩니다.</p></section>';
     ctx.lessonRoot.innerHTML=html;
     const root=ctx.lessonRoot;
     root.querySelectorAll("[data-pr-index]").forEach(b=>b.onclick=()=>jump(Number(b.dataset.prIndex)));
